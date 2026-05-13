@@ -1,0 +1,29 @@
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>Employee Id</th>
+                <th>Employee Name</th>
+                <th>Designation</th>
+                <th>Grade</th>
+                <th>Branch</th>
+                <th>Building</th>
+                <th>Current Address</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (emp of empDetails; track emp.empId) {
+            <tr>
+                <td>{{emp.empId}}</td>
+                <td>{{emp.name}}</td>
+                <td>{{emp.designation}}</td>
+                <td>{{emp.grade}}</td>
+                <td>{{emp.branch}}</td>
+                <td>{{emp.building}}</td>
+                <td>{{emp.currentAddress}}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

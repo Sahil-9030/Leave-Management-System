@@ -1,0 +1,135 @@
+.welcome-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 700px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-container h1 {
+  margin: 0;
+  padding: 32px;
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+  border-bottom: 4px solid #1d4ed8;
+}
+
+.welcome-container p {
+  padding: 24px 32px;
+  font-size: 16px;
+  color: #1e293b;
+  line-height: 1.8;
+  margin: 0;
+  border-bottom: 1px solid #e2e8f0;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.welcome-container p:first-of-type {
+  padding-top: 32px;
+}
+
+.welcome-container a {
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: inline-block;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+  margin-left: 8px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    text-decoration: none;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-container h1 {
+    padding: 24px;
+    font-size: 24px;
+  }
+
+  .welcome-container p {
+    padding: 16px 24px;
+    font-size: 14px;
+  }
+
+  .welcome-container a {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-card {
+    border-radius: 8px;
+  }
+
+  .welcome-container h1 {
+    padding: 16px;
+    font-size: 20px;
+  }
+
+  .welcome-container p {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .welcome-container a {
+    padding: 8px 16px;
+    font-size: 12px;
+    margin-left: 4px;
+  }
+}
+
+@media print {
+  .welcome-container {
+    background: white;
+    padding: 0;
+  }
+
+  .welcome-card {
+    box-shadow: none;
+    max-width: 100%;
+  }
+}

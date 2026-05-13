@@ -1,0 +1,181 @@
+<div class="main">
+  <div class="form-container">
+    <div class="form-header">
+      <h1>Leave Application Form</h1>
+      <p class="subtitle">Submit your leave request</p>
+    </div>
+
+    <form class="form" [formGroup]="leaveApplicationForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Employee Information Section -->
+      <div class="form-section">
+        <h2 class="section-title">Employee Information</h2>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="empName" class="form-label">
+              <span class="label-text">Employee Name</span>
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              formControlName="empName" 
+              id="empName"
+              class="form-input"
+              placeholder="Enter your full name"
+            />
+            <div class="error-message" *ngIf="leaveApplicationForm.get('empName')?.touched && leaveApplicationForm.get('empName')?.invalid">
+              <small *ngIf="leaveApplicationForm.get('empName')?.errors?.['minLength']">
+                <span class="error-icon">⚠</span> Minimum length of name should be 5
+              </small>
+              <small *ngIf="leaveApplicationForm.get('empName')?.errors?.['required']">
+                <span class="error-icon">⚠</span> Name cannot be empty
+              </small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="empId" class="form-label">
+              <span class="label-text">Employee ID</span>
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              formControlName="empId" 
+              id="empId"
+              class="form-input"
+              placeholder="e.g., Emp001"
+            />
+            <div class="error-message" *ngIf="leaveApplicationForm.get('empId')?.touched && leaveApplicationForm.get('empId')?.invalid">
+              <small *ngIf="leaveApplicationForm.get('empId')?.errors?.['minLength']">
+                <span class="error-icon">⚠</span> Minimum length of ID should be 5
+              </small>
+              <small *ngIf="leaveApplicationForm.get('empId')?.errors?.['required']">
+                <span class="error-icon">⚠</span> Employee ID cannot be empty
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <span class="label-text">Email Address</span>
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="email" 
+            formControlName="email" 
+            id="email"
+            class="form-input"
+            placeholder="your.email@company.com"
+          />
+          <div class="error-message" *ngIf="leaveApplicationForm.get('email')?.touched && leaveApplicationForm.get('email')?.invalid">
+            <small *ngIf="leaveApplicationForm.get('email')?.errors?.['email']">
+              <span class="error-icon">⚠</span> Enter a valid email address
+            </small>
+            <small *ngIf="leaveApplicationForm.get('email')?.errors?.['required']">
+              <span class="error-icon">⚠</span> Email cannot be empty
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave Details Section -->
+      <div class="form-section">
+        <h2 class="section-title">Leave Details</h2>
+
+        <div class="form-group">
+          <label for="leaveType" class="form-label">
+            <span class="label-text">Leave Type</span>
+            <span class="required">*</span>
+          </label>
+          <select formControlName="leaveType" id="leaveType" class="form-select">
+            <option value="">-- Select Leave Type --</option>
+            <option value="casual leave">🏖 Casual Leave</option>
+            <option value="sick leave">🏥 Sick Leave</option>
+            <option value="flexy leave">⏱ Flexy Leave</option>
+            <option value="planned leave">📅 Planned Leave</option>
+          </select>
+          <div class="error-message" *ngIf="leaveApplicationForm.get('leaveType')?.touched && leaveApplicationForm.get('leaveType')?.invalid">
+            <small *ngIf="leaveApplicationForm.get('leaveType')?.errors?.['required']">
+              <span class="error-icon">⚠</span> Please select the leave type
+            </small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fromDate" class="form-label">
+              <span class="label-text">From Date</span>
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="date" 
+              formControlName="fromDate"
+              id="fromDate"
+              class="form-input"
+            />
+            <div class="error-message" *ngIf="leaveApplicationForm.get('fromDate')?.touched && leaveApplicationForm.get('fromDate')?.invalid">
+              <small *ngIf="leaveApplicationForm.get('fromDate')?.errors?.['required']">
+                <span class="error-icon">⚠</span> Select the starting date
+              </small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="toDate" class="form-label">
+              <span class="label-text">To Date</span>
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="date" 
+              formControlName="toDate"
+              id="toDate"
+              class="form-input"
+            />
+            <div class="error-message" *ngIf="leaveApplicationForm.get('toDate')?.touched && leaveApplicationForm.get('toDate')?.invalid">
+              <small *ngIf="leaveApplicationForm.get('toDate')?.errors?.['required']">
+                <span class="error-icon">⚠</span> Select the end date
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reason Section -->
+      <div class="form-section">
+        <h2 class="section-title">Additional Information</h2>
+        
+        <div class="form-group">
+          <label for="reason" class="form-label">
+            <span class="label-text">Reason for Leave</span>
+            <span class="required">*</span>
+          </label>
+          <textarea 
+            formControlName="reason" 
+            id="reason"
+            class="form-textarea"
+            placeholder="Please provide a reason for your leave request..."
+            rows="4"
+          ></textarea>
+          <div class="char-count">
+            {{ leaveApplicationForm.get('reason')?.value?.length || 0 }}/500 characters
+          </div>
+          <div class="error-message" *ngIf="leaveApplicationForm.get('reason')?.touched && leaveApplicationForm.get('reason')?.invalid">
+            <small *ngIf="leaveApplicationForm.get('reason')?.errors?.['required']">
+              <span class="error-icon">⚠</span> Reason cannot be empty
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="reset" class="btn btn-secondary">Reset</button>
+        <button type="submit" class="btn btn-primary" [disabled]="leaveApplicationForm.invalid">
+          <span class="btn-icon">✓</span> Submit Request
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

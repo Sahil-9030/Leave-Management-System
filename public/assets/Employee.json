@@ -1,0 +1,92 @@
+[
+  {
+    "empId":"Emp001",
+    "name":"Sahil Gupta",
+    "designation":"System Engineer",
+    "grade":"C1",
+    "branch":"Banglore, India",
+    "building":"Sattva Knowledge Point",
+    "currentAddress":"ITPL, banglore, India"
+    },
+  {
+    "empId": "Emp002",
+    "name": "Lavkesh Prasad",
+    "designation": "Assistant System Engineer",
+    "grade": "C1",
+    "branch": "Pune, India",
+    "building": "Zenith Tower",
+    "currentAddress": "Hinjewadi, Pune, India"
+  },
+  {
+    "empId": "Emp003",
+    "name": "Prabhat Jain",
+    "designation": "Delivery Manager",
+    "grade": "C2",
+    "branch": "Kolkata, India",
+    "building": "Cyber Hub",
+    "currentAddress": "Salt Lake, Kolkata, India"
+  },
+  {
+    "empId": "Emp004",
+    "name": "Rohan",
+    "designation": "Angular Developer",
+    "grade": "C1Y",
+    "branch": "Chennai, India",
+    "building": "Tech Park Plaza",
+    "currentAddress": "OMR Road, Chennai, India"
+  },
+  {
+    "empId": "Emp005",
+    "name": "Tejas GN",
+    "designation": "Java Full Stack Developer",
+    "grade": "C1",
+    "branch": "Banglore, India",
+    "building": "Innovation Hub",
+    "currentAddress": "Whitefield, Banglore, India"
+  },
+  {
+    "empId": "Emp006",
+    "name": "Chitravardhan",
+    "designation": "Assistant System Engineer",
+    "grade": "C2",
+    "branch": "Pune, India",
+    "building": "Digital Square",
+    "currentAddress": "Kharadi, Pune, India"
+  },
+  {
+    "empId": "Emp007",
+    "name": "Asish",
+    "designation": "Delivery Manager",
+    "grade": "C1Y",
+    "branch": "Kolkata, India",
+    "building": "Enterprise Tower",
+    "currentAddress": "Sector V, Kolkata, India"
+  },
+  {
+    "empId": "Emp008",
+    "name": "Darshan",
+    "designation": "Angular Developer",
+    "grade": "C1",
+    "branch": "Chennai, India",
+    "building": "Axis Tech Center",
+    "currentAddress": "Perungudi, Chennai, India"
+  },
+  {
+    "empId": "Emp009",
+    "name": "Krishna",
+    "designation": "Java Full Stack Developer",
+    "grade": "C2",
+    "branch": "Banglore, India",
+    "building": "Prestige Towers",
+    "currentAddress": "Koramangala, Banglore, India"
+  },
+  {
+    "empId": "Emp010",
+    "name": "Aswin",
+    "designation": "Assistant System Engineer",
+    "grade": "C1Y",
+    "branch": "Pune, India",
+    "building": "Fortune IT Park",
+    "currentAddress": "Viman Nagar, Pune, India"
+  }
+]
